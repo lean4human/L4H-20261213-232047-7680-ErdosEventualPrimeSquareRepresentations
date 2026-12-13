@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e8ece2a7671c68248a2ee32702207f848dbb103659ea9068611785ebedb8f795",
-      "source": {
-        "revision": "d7846e5e9599b3fb4af6feb99b9396aa4a163699",
-        "path": "README.md",
-        "sha256": "74638940b84e8e658b3f25c36c6bcf781ebe059f0286f673efbd55e3046280ea",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Acta Mathematica Academiae Scientiarum Hungaricae, 1979, Section 2, page 77, equation 8 and the preceding question.",
-        "prior_credit": "Paul Erdős posed the question and gave the density-one sieve observation. Rafik Zeraoulia later gave equivalent criteria and finite computations. The Formal Conjectures Authors formalized the statement and proved the remainder criterion and two individual exceptions."
-      },
       "reading": {
         "en": {
           "statement": "Is every sufficiently large positive integer $n$ expressible as $n = ap^2 + b$ for some prime $p$ and integers $a$ and $b$ satisfying $a \\ge 1$ and $0 \\le b < p$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于大整数的素数平方表示问题",
           "value": "目标固定一个对所有充分大整数通用的阈值。证明给出最终可表示性，否证则给出超过任意阈值的例外。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "允许 a 等于一及 b 等于零，排除 b 等于 p。p 等于二时 n 等于四的见证为 a 等于一及 b 等于零。原问的 n > n₀ 与 Lean 的 n ≥ N 在存在阈值的作用域内等价。",
+        "correspondence": {
+          "conclusion": "目标取肯定命题。证明等价于存在阈值使其后的每个整数均可表示。经典地否证等价于每个阈值之上都有一个整数对所有候选 a、p、b 均无合法表示。",
+          "correspondence": "中英文题面保留同一个阈值、逐个 n 的见证、素数底数、平方、正系数和含零的半开余数区间。换元、整数到自然数的转换及阈值平移均可双向进行。",
+          "definitions": "a、b 分别对应原式的 u、v。Lean 在自然数上取平方、乘法和加法，以 Nat.Prime 约束底数 p。整数 a 和 b 受原式下界约束，可等值转为自然数。",
+          "hypotheses": "先取一个自然数阈值 N，再对任意自然数 n 使用 N ≤ n。原式的严格超过阈值可以用阈值后继转成包含端点。素性、正系数和余数范围均为每个 n 的见证条件。",
+          "reviewer": "site-review-lhSjxVKYG5NSNkdDwSxSCZ2nj8a83GAX-c9LN73HdTU",
+          "scope": "审核限于 Erdős Problems 第 676 题主问和 Acta 式（8）。去掉素性、推广模数和余数窗口、考察最小归一化余数、估计例外数，以及前文关于二项式的条件均属其他问题或相关结果。",
+          "source_statement": "保罗·埃尔德什在 1979 年 Acta 版第 2 节第 77 页式（8）前问，是否对每个超过某个阈值的 n，都有素数 p 使 n 等于 up² 加 v，其中 u 至少为一，v 从零到 p 减一。原句随式（8）见扫描件第 7 页。https://old.renyi.hu/~p_erdos/1979-23.pdf#page=7"
+        },
+        "dependencies": "目标从 Mathlib 使用自然数、素性及基本算术。Formal Conjectures 的余数判据及两个有限例外属于外部证据。以同一冻结坐标对应题仓正式 CI 和同一次运行的验收产物核实站内结论。",
+        "domains": "n、N、a、p、b 均为自然数。取 N 至少为一即可把自然数的最终量化限制到正数。原文见证 a 至少为一，b 至少为零，素数 p 至少为二，故整数表述的见证恰落在自然数中。",
+        "evidence": {
+          "audit_sha256": "daa250d840c4dbdbc288fee930a2069334270a4747fc64f888e4c9e3b7bdef7e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30fdaef35489defdf9f8890ba46422641cb2179e160516f7cac2ac6a02608324"
+        },
+        "nonvacuity": "自然数的每个尾集都无界并包含其端点。每个尾集都有四的倍数，可用素数二和零余数表示。是否整个尾集都可表示仍由目标判定。",
+        "preparer": "site-publication-d7846e5e9599b3fb4af6feb99b9396aa4a163699",
+        "reviewer": "site-review-lhSjxVKYG5NSNkdDwSxSCZ2nj8a83GAX-c9LN73HdTU",
+        "source_sha256": "74638940b84e8e658b3f25c36c6bcf781ebe059f0286f673efbd55e3046280ea",
+        "target_digest": "e8ece2a7671c68248a2ee32702207f848dbb103659ea9068611785ebedb8f795"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Acta Mathematica Academiae Scientiarum Hungaricae, 1979, Section 2, page 77, equation 8 and the preceding question.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the question and gave the density-one sieve observation. Rafik Zeraoulia later gave equivalent criteria and finite computations. The Formal Conjectures Authors formalized the statement and proved the remainder criterion and two individual exceptions.",
+        "revision": "d7846e5e9599b3fb4af6feb99b9396aa4a163699",
+        "sha256": "74638940b84e8e658b3f25c36c6bcf781ebe059f0286f673efbd55e3046280ea"
+      },
+      "state": "ready",
+      "target_digest": "e8ece2a7671c68248a2ee32702207f848dbb103659ea9068611785ebedb8f795"
     }
   }
 }
