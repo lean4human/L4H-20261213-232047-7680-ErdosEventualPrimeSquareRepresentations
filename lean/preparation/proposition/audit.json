@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 在 n 等于 N 时也要求表示。将原文阈值加一即可保留同一批被量化的自然数。",
+      "clause": "common-threshold",
+      "conclusion": "选定 N 后，每个满足阈值条件的 n 都必须有表示。这正是原问肯定方向的外层含义。",
+      "definitions": "充分大在此表示超过某个固定整数界。将原文的 n₀ 取后继即可得到 Lean 的包含端点阈值。",
+      "dependencies": "阈值改写仅用自然数序和后继。固定上游的 atTop 最终量化在自然数上同样给出尾集。",
+      "hypotheses": "N ≤ n 是进入尾集的唯一条件。原文从二项式问题引出的讨论没有给这条独立问句附加前提。",
+      "nonvacuity": "任何自然数 N 都有 n 等于 N 和 n 等于 N 加一可供检查，故阈值无法让前件永不成立。",
+      "quantifiers": "N 的存在量词位于对 n 的全称量词之外，故原问要求一次选定 N 并同时覆盖整个尾集。",
+      "scope_and_credit": "共同阈值来自埃尔德什的 Acta 式（8）前问句。其随后给出的筛法观察处理自然密度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在最小底数二处，n 等于四与五分别可取余数零和一，说明合法的见证随所表示的整数变化。",
+      "clause": "witness-scope",
+      "conclusion": "每个过阈值的 n 可各取一组 a、p、b。三个参数的局部选择共同满足式（8）的同一等式。",
+      "definitions": "存在量词中的 a 是素数平方的系数，p 是底数，b 是余数。三个自然数共同见证一次表示。",
+      "dependencies": "目标将存在式写在蕴涵右侧，通过局部绑定表达逐点存在，无须选择一个额外的见证函数。",
+      "hypotheses": "见证存在性的要求在 N ≤ n 的蕴涵后件。素性、上下界和等式都在同一次见证选择中成立。",
+      "nonvacuity": "对任意阈值 N，取 n = 4(N+1)，系数为 N+1，素数为二，余数为零，便得出一个位于尾集的合格实例。",
+      "quantifiers": "对 n 的全称量化及其阈值前件在三个见证的共同存在量词之前，因此三者可依赖当前 n。",
+      "scope_and_credit": "原句对每个 n 说有一个素数 p。Acta 式（8）的 u、v 也随当次表示选择。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "素数二可用，零和一无法充当 p。取 p 为二、a 为一、b 为零时等式恰好给出 n 等于四。",
+      "clause": "prime-square",
+      "conclusion": "合法表示给出 n 与 a 乘以 p 的平方再加 b 的精确相等关系。该关系双向对应原式。",
+      "definitions": "Nat.Prime p 是正素数条件，p ^ 2 是 p 的平方，a * p ^ 2 + b 保留原式的运算顺序。",
+      "dependencies": "仅使用 Mathlib 的自然数素性和自然数算术。余数形式需要欧几里得除法，在外部材料中另行证明。",
+      "hypotheses": "等式和 Nat.Prime p 同属存在见证的合取，且同一个 p 同时控制余数的严格上界。",
+      "nonvacuity": "每个素数 p 至少能见证 n 等于 p² 的一次表示，此时选系数一及余数零即可。",
+      "quantifiers": "素性及平方等式处在逐个 n 的存在式中，p 由本次表示见证，等式各处使用同一个 p。",
+      "scope_and_credit": "素数限制来自 Acta 式（8）。去掉该限制会扩大每个 n 的见证集合，属于单独的全模数问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a 等于一获准，a 等于零被排除。对 n 等于 p² 且余数为零的见证，系数一是必要的端点。",
+      "clause": "positive-coefficient",
+      "conclusion": "任何合格等式都由 p² 的正倍数加余数组成，反向也可把原文的正整数系数转为自然数见证。",
+      "definitions": "原文 u 和题面 a 是同一个乘数。Lean 自然数上的 1 ≤ a 保留整数中所有允许的系数值。",
+      "dependencies": "整数与自然数的转换只用 a 的显式下界及非负余数。无需更改乘法或平方的数学含义。",
+      "hypotheses": "a 必须至少为一。该条件与素性一起推出 n 至少为 p 的平方，保留商为正的要求。",
+      "nonvacuity": "系数下界允许 p 等于二时的所有正四倍数。任给阈值都能取到大于该阈值的此类实例。",
+      "quantifiers": "每个 n 单独存在一个系数 a，系数须与该 n 的素数和余数共同满足后续全部合取条件。",
+      "scope_and_credit": "Acta 式（8）明确印 u ≥ 1。同年 Mathematics Magazine 第 68 页另列 a > 1 的版本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b 等于零和 b 等于 p 减一均可取，b 等于 p 被排除。p 等于二时允许余数零及一。",
+      "clause": "remainder-interval",
+      "conclusion": "合法的 b 等于 n 除以 p² 的标准非负余数。在余数判据反向构造中再用 p² ≤ n 保证商为正。",
+      "definitions": "b 的非负性由其自然数类型编码。因 p 至少为二，b < p 进一步保证 b 小于 p 的平方。",
+      "dependencies": "自然数类型给出非负性。余数判据的双向转换使用 p 的素性、平方下界和商余等式。",
+      "hypotheses": "合取要求 1 ≤ a 与 b < p 同时成立。b 的类型和严格不等式合起来正好给出零到 p 减一。",
+      "nonvacuity": "任何素数都给出非空的余数区间，p 为二时的 n 为四和五分别达到区间两端。",
+      "quantifiers": "余数 b 由每个 n 的本地存在量词选取，严格上界是同一见证组中所选的素数 p。",
+      "scope_and_credit": "Acta 式（8）允许零余数。Formal Conjectures 的余数判据重述每个 n 的表示条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限例外集可以取超过最大例外的阈值，空例外集可取阈值一。零余数及系数一均属于本版允许的表示。",
+      "clause": "complete-question",
+      "conclusion": "证明此命题回答所有充分大的正整数均可表示。否证此命题回答存在任意大的例外，即例外有无限多个。",
+      "definitions": "中英文的正整数 n 与 Lean 的自然数变量在最终量化下等价。平方、正倍数、素性及非负余数均按 Acta 版逐项对应。",
+      "dependencies": "固定文件导入 Mathlib 并给出闭合 Prop。原文、后续论文及外部形式化支持准入的文本对应，本站证明方向以对应提交的正式 CI 回执核实。",
+      "hypotheses": "N ≤ n 限定被检验的 n。素性、系数下界及余数范围都限制见证，原文的密度观察另行记录。",
+      "nonvacuity": "每个尾集都含无界多的整数。固定的 35 和 899 只能排除不超过相应例外的阈值，选更大阈值仍需检验无限尾集。",
+      "quantifiers": "一个 N 管全部 n，每个过阈值的 n 再选 a、p、b。经典地否定后，每个 N 都须有一个 n 至少为 N 且无一组合格见证。",
+      "scope_and_credit": "分类按埃尔德什 1979 年原问保留开放问题。泽拉乌利亚的密度及有限计算和 Formal Conjectures 的局部定理见已保存引文。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30fdaef35489defdf9f8890ba46422641cb2179e160516f7cac2ac6a02608324",
+  "repository": "lean4human/L4H-20261213-232047-7680-ErdosEventualPrimeSquareRepresentations",
+  "reviewer_operation": "site-review-lhSjxVKYG5NSNkdDwSxSCZ2nj8a83GAX-c9LN73HdTU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1979 年 Acta 第 33 卷第 77 页式（8）前的原问从 “Is it true that for every n” 起，扫描中写 n > n₀，并印作 n = up² + v，u ≥ 1，0 ≤ v < p。紧接的一句给出几乎处处可表示的观察，并猜测例外可能无限。肯定和否定方向都针对完整主问，毋须另取参数或判据。著者为 Paul Erdős，1979 是本条原文可确认的刊年，对应 origin.sourceYear。分类 research-paper、number-theory、open-question 及 erdos-problems 与保存的来源、学科、问句及目录归属一致。https://old.renyi.hu/~p_erdos/1979-23.pdf#page=7 https://www.erdosproblems.com/676\n\n同年 Mathematics Magazine 第 68 页式（1）至（3）印为 a > 1 且 b > 0，其中式（2）还把素数换为整数 k > 2。其筛法上界针对严格版本，由例外集合包含关系也可上界放宽版的例外数。1980 年综述第 107 页末、续第 108 页，用 p² < n 的同余规避问例外是否无限，并另问全模数版本。素数截断的等号差异对 n > 4 消失，因为奇素数平方在模四下余一，素数二已给出表示。主问的准入依据仍是 Acta 式（8）。https://old.renyi.hu/~p_erdos/1979-22.pdf#page=2 https://old.renyi.hu/~p_erdos/1980-03.pdf#page=19\n\n管理回读 revision 3 的六条引文分别定位原问、两项相关原文、目录、后续开放记载及固定形式化。Rafik Zeraoulia 的 Zenodo 固定记录 21560330，日期 2026-07-25，PDF 与登记的 MD5 相符，记录许可为 CC BY 4.0。第 2 页首段明确称主问开放，故对应 open-as-of。第 2 至 3 节给余数、商及障碍等价刻画，第 4 节给密度，第 8 节给有限计算。第 8.3 节报告单个素数版例外 1000000000000003994，第 9 节用素数二证明另一个归一化余数问题的下确界至多为 3/2。有限计算与密度零均相容于有限例外集和无限稀疏例外集。目录的 proof claim 138 指向同一部分成果。2025 年带版本 DOI 的摘要只报告另加均匀性假设的条件性推导，全文与推导未核实。https://doi.org/10.5281/zenodo.21560330 https://www.erdosproblems.com/forum/thread/676/proof-claims#proof-claim-138 https://doi.org/10.20944/preprints202509.1804.v1\n\nFormal Conjectures 固定提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 676.lean 与登记 blob 2b54282693e89c15c715427e12b2bea385473c68 相符。文件头为 Apache 2.0。第 43 至 57 行的 Erdos676.representation_iff_mod 证明逐点等价，第 61 至 79 行证明 35 和 899 无表示，第 84 至 86 行的 Erdos676.erdos_676 以自然数 atTop 表述同一最终性，证明体为 sorry。所核证据支持背景引文和开放记载，完整证明或否证尚无可核验原件。题仓 CI 和同一运行及尝试次数的正式回执是本站验收边界。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/676.lean#L40-L86\n\n使用指定 KaTeX 0.19.1 严格模式渲染本版管理回读中英文题面与假设，共 22 处公式。两种语言各 7 处题面及 4 处假设，逐项与冻结稿一致。MathML 检查了 p 的二次幂、a 的大于等于、余数左端的小于等于及右端的严格小于。冻结目标的 SHA-256 与审核坐标相符，且命题正文与管理回读完全一致。",
+  "source_digest": "74638940b84e8e658b3f25c36c6bcf781ebe059f0286f673efbd55e3046280ea",
+  "target_id": "proposition"
+}
