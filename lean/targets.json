@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-232047-7680-ErdosEventualPrimeSquareRepresentations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e8ece2a7671c68248a2ee32702207f848dbb103659ea9068611785ebedb8f795",
+      "source": {
+        "revision": "be07fe1642991327820fe5bd0cc56e6e615f99f9",
+        "path": "README.md",
+        "sha256": "1062897a77bfae7e24e1c693090d1e94c3f4f9462a879261a05d60049daa0ae1",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Acta Mathematica Academiae Scientiarum Hungaricae, 1979, Section 2, page 77, equation 8 and the preceding question.",
+        "prior_credit": "Paul Erdős posed the question and gave the density-one sieve observation. Rafik Zeraoulia later gave equivalent criteria and finite computations. The Formal Conjectures Authors formalized the statement and proved the remainder criterion and two individual exceptions."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is every sufficiently large positive integer $n$ expressible as $n = ap^2 + b$ for some prime $p$ and integers $a$ and $b$ satisfying $a \\ge 1$ and $0 \\le b < p$?",
+          "title": "Erdős’s question on prime-square representations of large integers",
+          "value": "The target formalizes one threshold that works for every larger integer. A proof gives eventual representability. A disproof gives an exception beyond each threshold."
+        },
+        "zh": {
+          "statement": "每个充分大的正整数 $n$ 能否写成 $n = ap^2 + b$，其中 $p$ 是素数，$a$ 和 $b$ 是整数，且 $a \\ge 1$、$0 \\le b < p$？",
+          "title": "埃尔德什关于大整数的素数平方表示问题",
+          "value": "目标固定一个对所有充分大整数通用的阈值。证明给出最终可表示性，否证则给出超过任意阈值的例外。"
+        }
+      }
+    }
+  }
 }
